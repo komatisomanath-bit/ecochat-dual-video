@@ -11,8 +11,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . /app
 
+ENV PYTHONUNBUFFERED=1
 ENV ECOCHAT_DATA_DIR=/app/data
 ENV ECOCHAT_TOOLS_DIR=/app/tools
-EXPOSE 5200
+EXPOSE 10000
 
-CMD ["python", "server.py"]
+CMD ["python", "-u", "server.py"]
