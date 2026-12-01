@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ecochat-dual-video
+    runtime: docker
+    plan: free
+    envVars:
+      - key: ECOCHAT_DATA_DIR
+        value: /app/data
+      - key: ECOCHAT_TOOLS_DIR
+        value: /app/tools
+      - key: OPENAI_API_KEY
+        sync: false

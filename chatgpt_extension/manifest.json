@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "EcoChat Auto-Sync for ChatGPT",
+  "version": "1.0",
+  "description": "Automatically sends your ChatGPT prompts and finished answers to EcoChat (localhost:5200) to generate ChatGPT Video + Multi-AI Video.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "http://localhost:5200/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

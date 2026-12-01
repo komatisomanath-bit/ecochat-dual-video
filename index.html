@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>EcoChat • ChatGPT Video vs Multi-AI Video Arena</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 90% 25%, rgba(5, 150, 105, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(52, 211, 153, 0.08) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+    .eco-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      box-shadow: 0 10px 35px -5px rgba(5, 150, 105, 0.08);
+    }
+    button { touch-action: manipulation; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-entry { animation: fadeSlideUp 0.35s ease-out forwards; }
+  </style>
+</head>
+<body class="text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-emerald-100 px-4 md:px-6 py-3 flex items-center justify-between shadow-sm">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-300 flex items-center justify-center text-xl">
+        🌿
+      </div>
+      <div>
+        <div class="flex items-center space-x-2">
+          <h1 class="font-extrabold text-base md:text-lg tracking-tight text-emerald-950">EcoChat</h1>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+            Auto Dual-Video Viewer
+          </span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] animate-pulse"></span>
+        </div>
+        <p class="text-[11px] md:text-xs text-emerald-700 font-medium">
+          Chat directly in ChatGPT • Auto-syncs "ChatGPT Video" vs "Multi-AI Video" here
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center space-x-2">
+      <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Auto-Sync Live (9 AM – 7 PM)
+      </span>
+      <button onclick="openMobileSync()" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 transition">
+        <span>📱 Mobile Sync</span>
+      </button>
+      <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm">
+        <span>Open ChatGPT</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- MOBILE SYNC MODAL (FOR PASTING FROM MOBILE CHATGPT APP) -->
+  <div id="mobile-sync-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-emerald-200 max-w-md w-full p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-base text-emerald-950">📱 Sync from Mobile ChatGPT App</h2>
+        <button onclick="closeMobileSync()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600">Paste what you asked in the ChatGPT mobile app (and ChatGPT's reply) to generate both videos:</p>
+      <textarea id="ms-query" rows="2" placeholder="Your ChatGPT question..." class="w-full bg-emerald-50/40 border border-emerald-200 rounded-xl p-2.5 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+      <textarea id="ms-cg" rows="3" placeholder="Paste ChatGPT's answer (optional)..." class="w-full bg-teal-50/40 border border-teal-200 rounded-xl p-2.5 text-sm focus:outline-none focus:border-teal-500"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeMobileSync()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button id="ms-submit" onclick="submitMobileSync()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Generate Both Videos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB BAR: HOME (LATEST) VS OLD VIDEOS ARCHIVE -->
+  <div class="bg-white/80 backdrop-blur-md border-b border-emerald-100 px-4 py-2">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <button id="nav-home" onclick="switchTab('home')"
+          class="px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-emerald-600 text-white shadow-sm transition flex items-center gap-1.5">
+          <span>🏠 Home (Latest Video & Chat)</span>
+        </button>
+        <button id="nav-archive" onclick="switchTab('archive')"
+          class="px-4 py-2 rounded-xl text-xs md:text-sm font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 transition flex items-center gap-1.5">
+          <span>📚 Old Videos & Chats</span>
+          <span id="archive-count" class="px-2 py-0.5 rounded-full bg-white text-emerald-700 text-[11px] font-bold border border-emerald-200">0</span>
+        </button>
+      </div>
+      <span id="sync-indicator" class="hidden sm:inline text-[11px] font-medium text-emerald-700">✓ Synced</span>
+    </div>
+  </div>
+
+  <!-- VIDEOS & COMPARISON FEED -->
+  <main id="chat-container" class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6 space-y-8 overflow-y-auto pb-16">
+  </main>
+
+  <script>
+    let allItems = [];
+    let activeTab = 'home';
+    let lastSignature = '';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      const homeBtn = document.getElementById('nav-home');
+      const archBtn = document.getElementById('nav-archive');
+      if (tab === 'home') {
+        homeBtn.className = "px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-emerald-600 text-white shadow-sm transition flex items-center gap-1.5";
+        archBtn.className = "px-4 py-2 rounded-xl text-xs md:text-sm font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 transition flex items-center gap-1.5";
+      } else {
+        archBtn.className = "px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-emerald-600 text-white shadow-sm transition flex items-center gap-1.5";
+        homeBtn.className = "px-4 py-2 rounded-xl text-xs md:text-sm font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 transition flex items-center gap-1.5";
+      }
+      renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      const container = document.getElementById('chat-container');
+      container.innerHTML = '';
+      const oldCount = Math.max(0, allItems.length - 1);
+      document.getElementById('archive-count').innerText = oldCount;
+
+      if (allItems.length === 0) {
+        container.innerHTML = `<div class="eco-card rounded-3xl p-8 text-center text-sm text-emerald-800">Waiting for your first ChatGPT chat... Open ChatGPT and ask a question!</div>`;
+        return;
+      }
+
+      const listToShow = activeTab === 'home' ? [allItems[0]] : allItems.slice(1);
+      if (listToShow.length === 0) {
+        container.innerHTML = `<div class="eco-card rounded-3xl p-8 text-center text-sm text-emerald-800">No old videos yet. Your previous chats will move here automatically whenever you chat in ChatGPT!</div>`;
+        return;
+      }
+      listToShow.forEach(item => container.appendChild(createMessageCard(item)));
+    }
+
+    async function loadHistory(isPoll = false) {
+      try {
+        const res = await fetch('/api/history');
+        const data = await res.json();
+        const sig = JSON.stringify(data.map(d => [d.id, d.winner_vote]));
+        if (sig !== lastSignature) {
+          lastSignature = sig;
+          allItems = data;
+          renderActiveTab();
+        }
+      } catch (e) {
+        if (!isPoll) console.error("Failed to load history:", e);
+      }
+    }
+
+    async function voteWinner(itemId, winner) {
+      try {
+        await fetch('/api/vote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: itemId, winner })
+        });
+        loadHistory();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function createMessageCard(item) {
+      const card = document.createElement('div');
+      card.className = "space-y-4 animate-entry";
+      const cg = item.chatgpt || {};
+      const ma = item.multi_ai || {};
+      const vote = item.winner_vote;
+
+      card.innerHTML = `
+        <!-- USER QUERY -->
+        <div class="flex justify-end">
+          <div class="max-w-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-white rounded-3xl rounded-tr-md px-5 py-3.5 shadow-md">
+            <div class="flex items-center justify-between gap-4 text-[11px] text-emerald-100 mb-1">
+              <span class="font-bold">👤 Your ChatGPT Question</span>
+              <span>${escapeHtml(item.timestamp)}</span>
+            </div>
+            <p class="text-sm md:text-base leading-relaxed whitespace-pre-wrap font-medium">${escapeHtml(item.query)}</p>
+          </div>
+        </div>
+
+        <!-- AUTOMATIC AI VERDICT: WHICH ONE IS GREATER? -->
+        ${item.verdict ? `
+        <div class="eco-card rounded-2xl px-4 py-3.5 border-2 border-emerald-300 bg-gradient-to-r from-emerald-50 via-white to-teal-50 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold uppercase tracking-wide">
+                🏆 ${escapeHtml(item.verdict.winner)} IS GREATER
+              </span>
+              <span class="text-xs font-bold text-emerald-800">${escapeHtml(item.verdict.margin)}</span>
+            </div>
+            <div class="text-xs font-semibold text-slate-700">
+              ChatGPT: <b class="text-teal-700">${item.verdict.chatgpt_score}/100</b> vs Multi-AI: <b class="text-emerald-700">${item.verdict.multi_ai_score}/100</b>
+            </div>
+          </div>
+          <p class="text-xs text-slate-700">${escapeHtml(item.verdict.reason)}</p>
+        </div>` : ''}
+
+        <!-- USER VOTE PROMPT -->
+        <div class="eco-card rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 border border-emerald-200 bg-white">
+          <div class="flex items-center gap-2 text-xs md:text-sm font-bold text-emerald-950">
+            <span>⚖️ Which one is greater?</span>
+            ${vote ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs">Your Vote: ${vote === 'multi_ai' ? 'Multi-AI Video' : 'ChatGPT Video'}</span>` : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="voteWinner('${item.id}', 'chatgpt')"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${vote === 'chatgpt' ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-teal-800 border-teal-200 hover:bg-teal-50'}">
+              🎬 ChatGPT Video is Greater
+            </button>
+            <button onclick="voteWinner('${item.id}', 'multi_ai')"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${vote === 'multi_ai' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-emerald-800 border-emerald-200 hover:bg-emerald-50'}">
+              🌿 Multi-AI Video is Greater
+            </button>
+          </div>
+        </div>
+
+        <!-- SIDE-BY-SIDE DUAL VIDEO COMPARISON -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          
+          <!-- LEFT: CHATGPT VIDEO -->
+          <div class="eco-card rounded-3xl p-4 md:p-5 space-y-3 border-t-4 border-t-teal-500">
+            <div class="flex items-center justify-between border-b border-emerald-100 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center">🎬</span>
+                <div>
+                  <h3 class="font-bold text-sm md:text-base text-teal-950">ChatGPT Video</h3>
+                  <p class="text-[11px] text-teal-700">Converted from ChatGPT Answer</p>
+                </div>
+              </div>
+              ${cg.video_url ? `<a href="${cg.video_url}" download class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">⬇ MP4</a>` : ''}
+            </div>
+
+            ${cg.video_url ? `
+            <div class="rounded-2xl overflow-hidden border border-teal-200 bg-slate-950">
+              <video controls playsinline preload="metadata" class="w-full aspect-video object-contain">
+                <source src="${cg.video_url}" type="video/mp4">
+              </video>
+            </div>` : ''}
+
+            ${cg.text ? `
+            <div class="bg-teal-50/40 rounded-2xl p-3.5 border border-teal-100 text-xs md:text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+              ${escapeHtml(cg.text)}
+            </div>` : ''}
+          </div>
+
+          <!-- RIGHT: MULTI-AI VIDEO -->
+          <div class="eco-card rounded-3xl p-4 md:p-5 space-y-3 border-t-4 border-t-emerald-600">
+            <div class="flex items-center justify-between border-b border-emerald-100 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center">🌿</span>
+                <div>
+                  <h3 class="font-bold text-sm md:text-base text-emerald-950">Multi-AI Video</h3>
+                  <p class="text-[11px] text-emerald-700">Multi-Model Frontier Research</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">${escapeHtml(ma.badge || 'Verified')}</span>
+                ${ma.video_url ? `<a href="${ma.video_url}" download class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">⬇ MP4</a>` : ''}
+              </div>
+            </div>
+
+            ${ma.video_url ? `
+            <div class="rounded-2xl overflow-hidden border border-emerald-200 bg-slate-950">
+              <video controls playsinline preload="metadata" class="w-full aspect-video object-contain">
+                <source src="${ma.video_url}" type="video/mp4">
+              </video>
+            </div>` : ''}
+
+            <div class="bg-emerald-50/50 rounded-2xl p-3.5 border border-emerald-100 text-xs md:text-sm text-slate-800 leading-relaxed whitespace-pre-wrap">
+              ${escapeHtml(ma.text || '')}
+            </div>
+
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs text-emerald-950">
+              <b>💡 Next Step:</b> ${escapeHtml(ma.takeaway || '')}
+            </div>
+          </div>
+
+        </div>
+      `;
+      return card;
+    }
+
+    function escapeHtml(text) {
+      if (!text) return "";
+      return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function openMobileSync() { document.getElementById('mobile-sync-modal').classList.remove('hidden'); }
+    function closeMobileSync() { document.getElementById('mobile-sync-modal').classList.add('hidden'); }
+    async function submitMobileSync() {
+      const q = document.getElementById('ms-query').value.trim();
+      const cg = document.getElementById('ms-cg').value.trim();
+      if (!q) return;
+      const btn = document.getElementById('ms-submit');
+      btn.disabled = true;
+      btn.innerText = '⏳ Rendering...';
+      try {
+        await fetch('/api/ingest', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q, chatgpt_answer: cg })
+        });
+        document.getElementById('ms-query').value = '';
+        document.getElementById('ms-cg').value = '';
+        closeMobileSync();
+        await loadHistory(false);
+        switchTab('home');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Generate Both Videos';
+      }
+    }
+
+    window.onload = () => {
+      loadHistory(false);
+      setInterval(() => loadHistory(true), 4000);
+    };
+  </script>
+</body>
+</html>

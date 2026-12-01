@@ -1,0 +1,116 @@
+[
+  {
+    "id": "chat-1795932329",
+    "timestamp": "29 Nov 2026, 11:35 AM",
+    "query": "Can pineapple leaf fiber PALF replace nylon toothbrush bristles?",
+    "chatgpt": {
+      "label": "ChatGPT Video",
+      "source": "ChatGPT Standard Baseline",
+      "text": "For a sustainable natural toothbrush, most eco-friendly brands recommend castor-oil bio-nylon bristles because they are soft, hygienic, and gentle on gums. Raw plant fibers like neem or coconut husk can be coarse unless finely trimmed and soaked. Consider partnering with bamboo toothbrush suppliers to test bio-based bristles and validate customer demand.",
+      "video_url": "/videos/chatgpt_video_20261129_113508.mp4"
+    },
+    "multi_ai": {
+      "label": "Multi-AI Video",
+      "badge": "95/100 • Scientific Proof",
+      "text": "1. Forensic Reality: Over 99% of commercial 'bamboo bristles' are synthetic Castor-Oil Polyamide 10,10 (Bio-Nylon) or PBT, not raw bamboo fiber.\n2. 1-Hour Proof Protocol: Run ATR-FTIR spectroscopy at CIPET (~₹1,500). Amide peaks at ~1640 cm⁻¹ and ~1540 cm⁻¹ prove synthetic nylon; pure cellulose peaks appear at 3300–3400 cm⁻¹ (O-H) and 1030 cm⁻¹ (C-O-C).\n3. Strategic Value: Verifying the benchmark sample prevents wasting months trying to replicate a plastic bristle using raw wood.",
+      "video_url": "/videos/multi_ai_explainer_20261129_113411.mp4",
+      "takeaway": "Send 3 bristles from your Bamboo India sample to CIPET for a ₹1,500 ATR-FTIR scan this week."
+    },
+    "verdict": {
+      "winner": "Multi-AI Video",
+      "chatgpt_score": 54,
+      "multi_ai_score": 95,
+      "margin": "+41 Points Greater",
+      "reason": "Multi-AI Video delivers deeper first-principles science, verifiable lab tests (FTIR/CIRCOT), and ISO 20126 safety engineering."
+    },
+    "winner_vote": null
+  },
+  {
+    "id": "chat-1795863422",
+    "timestamp": "28 Nov 2026, 04:27 PM",
+    "query": "Can banana stem fiber replace nylon toothbrush bristles?",
+    "chatgpt": {
+      "label": "ChatGPT Video",
+      "source": "ChatGPT Standard Baseline",
+      "text": "For a sustainable natural toothbrush, most eco-friendly brands recommend castor-oil bio-nylon bristles because they are soft, hygienic, and gentle on gums. Raw plant fibers like neem or coconut husk can be coarse unless finely trimmed and soaked. Consider partnering with bamboo toothbrush suppliers to test bio-based bristles and validate customer demand.",
+      "video_url": "/videos/chatgpt_video_20261128_162647.mp4"
+    },
+    "multi_ai": {
+      "label": "Multi-AI Video",
+      "badge": "95/100 • Scientific Proof",
+      "text": "1. Forensic Reality: Over 99% of commercial 'bamboo bristles' are synthetic Castor-Oil Polyamide 10,10 (Bio-Nylon) or PBT, not raw bamboo fiber.\n2. 1-Hour Proof Protocol: Run ATR-FTIR spectroscopy at CIPET (~₹1,500). Amide peaks at ~1640 cm⁻¹ and ~1540 cm⁻¹ prove synthetic nylon; pure cellulose peaks appear at 3300–3400 cm⁻¹ (O-H) and 1030 cm⁻¹ (C-O-C).\n3. Strategic Value: Verifying the benchmark sample prevents wasting months trying to replicate a plastic bristle using raw wood.",
+      "video_url": "/videos/multi_ai_explainer_20261128_162544.mp4",
+      "takeaway": "Send 3 bristles from your Bamboo India sample to CIPET for a ₹1,500 ATR-FTIR scan this week."
+    },
+    "verdict": {
+      "winner": "Multi-AI Video",
+      "chatgpt_score": 54,
+      "multi_ai_score": 95,
+      "margin": "+41 Points Greater",
+      "reason": "Multi-AI Video delivers deeper first-principles science, verifiable lab tests (FTIR/CIRCOT), and ISO 20126 safety engineering."
+    },
+    "winner_vote": null
+  },
+  {
+    "id": "chat-1795862488",
+    "timestamp": "28 Nov 2026, 04:11 PM",
+    "query": "How to achieve ISO 20126 end-rounding on natural plant bristles?",
+    "chatgpt": {
+      "label": "ChatGPT Video",
+      "text": "Natural plant fibers are hard to end-round like nylon. You can trim them cleanly with sharp blades and soak them in warm water to soften the tips before brushing.",
+      "video_url": "/videos/chatgpt_video_20261128_161114.mp4"
+    },
+    "multi_ai": {
+      "label": "Multi-AI Video",
+      "badge": "98/100 • Scientific Proof",
+      "text": "1. Periodontal Hazard (ISO 20126): Blade-cut plant fibers fracture into jagged micro-chisels that scratch tooth enamel and cause gum recession.\n2. Natural End-Rounding: Cryogenic diamond tumbling (-20°C) combined with a controlled cellulase enzyme dip smooths fiber tips into safe hemispherical domes.\n3. Staple-Free Anchoring: Use precision friction-fit hardwood micro-pegs or purified natural shellac/pine rosin hot-melt (85°C) instead of metal staples or synthetic epoxy.",
+      "video_url": "/videos/multi_ai_explainer_20261128_161041.mp4",
+      "takeaway": "Specify cryogenic tip buffing + FESEM microscopy inspection at IIT Madras before any oral testing."
+    },
+    "winner_vote": null
+  },
+  {
+    "id": "chat-1795862376",
+    "timestamp": "28 Nov 2026, 04:09 PM",
+    "query": "How to achieve ISO 20126 end-rounding on natural plant bristles?",
+    "chatgpt": {
+      "label": "ChatGPT Video",
+      "text": "Natural plant fibers are hard to end-round like nylon. You can trim them cleanly with sharp blades and soak them in warm water to soften the tips before brushing.",
+      "video_url": null
+    },
+    "multi_ai": {
+      "label": "Multi-AI Video",
+      "badge": "98/100 • Scientific Proof",
+      "text": "1. Periodontal Hazard (ISO 20126): Blade-cut plant fibers fracture into jagged micro-chisels that scratch tooth enamel and cause gum recession.\n2. Natural End-Rounding: Cryogenic diamond tumbling (-20°C) combined with a controlled cellulase enzyme dip smooths fiber tips into safe hemispherical domes.\n3. Staple-Free Anchoring: Use precision friction-fit hardwood micro-pegs or purified natural shellac/pine rosin hot-melt (85°C) instead of metal staples or synthetic epoxy.",
+      "video_url": "/videos/multi_ai_explainer_20261128_160828.mp4",
+      "takeaway": "Specify cryogenic tip buffing + FESEM microscopy inspection at IIT Madras before any oral testing."
+    },
+    "winner_vote": null
+  },
+  {
+    "id": "chat-1795844243",
+    "timestamp": "28 Nov 2026, 11:07 AM",
+    "query": "Can banana stem fiber or pineapple leaf fiber be used to make soft toothbrush bristles?",
+    "multi_ai": {
+      "agent": "Multi-AI Frontier Material Science",
+      "avatar": "🌿",
+      "score": "97/100 (WINNER)",
+      "text": "1. Cellular Biology: Wood secondary xylem cells are 1mm tracheids that fracture along the middle lamella. Leaf monocot microfibrils (PALF / Sisal) are required for long, elastic spring-back.\n2. Forensic Audit: Over 99% of market 'bamboo bristles' are synthetic Castor-Oil Polyamide 10,10. We run an ATR-FTIR scan at CIPET (~₹1,500) to verify Amide peaks (~1640 cm⁻¹).\n3. ISO 20126 Enamel Safety: Blade cuts leave jagged micro-chisel ends. Cryogenic diamond tumbling (-20°C) and enzymatic cellulase polishing produce true hemispherical domes.",
+      "video_url": "/videos/multi_ai_explainer_20261128_110637.mp4",
+      "takeaway": "Stop wood carving. Commission a ₹5,000 PALF enzymatic degumming feasibility test at ICAR-CIRCOT Mumbai."
+    }
+  },
+  {
+    "id": "seed-001",
+    "timestamp": "28 Nov 2026, 10:56 AM",
+    "query": "Reusable Toothbrush with 100% Natural Bristles: Solving the Neem failure with Pineapple Leaf Fiber and ISO 20126 end-rounding",
+    "multi_ai": {
+      "agent": "Multi-AI Frontier Material Science",
+      "avatar": "🌿",
+      "score": "98/100 (WINNER)",
+      "text": "1. Cellular Biology Reality: Neem wood xylem shatters at 1–2 mm because wood fiber cells are only ~1mm long and lignin cross-links into brittle glass. Mechanically peeling wood will always fail.\n2. The Bamboo India Myth: Over 99% of 'bamboo bristles' are actually synthetic Castor-Oil Polyamide 10,10 (Bio-Nylon). A 1-hour ATR-FTIR test at CIPET will confirm Amide peaks (~1640 cm⁻¹), proving it is plastic.\n3. The True Botanical Solution: Pineapple Leaf Fiber (PALF) features 70–82% cellulose with an ultra-low 14° microfibril angle, providing genuine spring-back. Pair with cryogenic diamond buffing to satisfy ISO 20126 end-rounding.",
+      "video_url": "/videos/multi_ai_explainer_20261128_105631.mp4",
+      "takeaway": "Test Bamboo India sample with FTIR at CIPET (under ₹1,500), and test PALF fibers with ICAR-CIRCOT."
+    }
+  }
+]
