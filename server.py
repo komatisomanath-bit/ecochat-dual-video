@@ -262,6 +262,54 @@ class EcoChatHandler(BaseHTTPRequestHandler):
 
         elif path == "/manifest.json":
             manifest = {
+                "name": "EcoChat • Multi-AI Dual Video Studio",
+                "short_name": "EcoChat",
+                "description": "24-Hour Home & Archive Dual-Video Arena + AI Agent Chat",
+                "start_url": "/",
+                "display": "standalone",
+                "background_color": "#ffffff",
+                "theme_color": "#059669",
+                "icons": [
+                    {"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+                ]
+            }
+            content = json.dumps(manifest).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/manifest+json")
+            self.send_header("Content-Length", str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
+            return
+
+        elif path == "/sw.js":
+            sw_code = (
+                "self.addEventListener('install', e => self.skipWaiting());\n"
+                "self.addEventListener('activate', e => e.waitUntil(clients.claim()));\n"
+                "self.addEventListener('fetch', e => {});\n"
+            ).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/javascript")
+            self.send_header("Content-Length", str(len(sw_code)))
+            self.end_headers()
+            self.wfile.write(sw_code)
+            return
+
+        elif path == "/icon.svg":
+            svg = (
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">'
+                '<rect width="128" height="128" rx="28" fill="#059669"/>'
+                '<text x="64" y="84" font-size="68" text-anchor="middle">🌿</text>'
+                '</svg>'
+            ).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "image/svg+xml")
+            self.send_header("Content-Length", str(len(svg)))
+            self.end_headers()
+            self.wfile.write(svg)
+            return
+
+        elif path == "/manifest.json":
+            manifest = {
                 "name": "EcoChat Dual-Video Arena",
                 "short_name": "EcoChat",
                 "start_url": "/",
@@ -339,6 +387,7 @@ class EcoChatHandler(BaseHTTPRequestHandler):
 
             record = {
                 "id": f"chat-{int(time.time())}",
+                "created_at": time.time(),
                 "timestamp": datetime.now().strftime("%d %b %Y, %I:%M %p"),
                 "query": query,
                 "chatgpt": result["chatgpt"],
@@ -365,6 +414,24 @@ class EcoChatHandler(BaseHTTPRequestHandler):
             res_bytes = json.dumps({"ok": True, "openai_key_configured": bool(key)}).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(res_bytes)))
+            self.end_headers()
+            self.wfile.write(res_bytes)
+            return
+
+        elif self.path == "/api/agent_chat":
+            msg = data.get("message", "").strip()
+            if not msg:
+                self.send_error(400, "Message cannot be empty")
+                return
+            reply, source = fetch_chatgpt_answer(msg)
+            res_bytes = json.dumps({
+                "reply": reply,
+                "source": source,
+                "timestamp": datetime.now().strftime("%I:%M %p")
+            }, ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(res_bytes)))
             self.end_headers()
             self.wfile.write(res_bytes)
